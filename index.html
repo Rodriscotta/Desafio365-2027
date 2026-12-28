@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Desafío 365">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Desafío 365 – 2027</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--line:#293950;--muted:#9aabc2;--text:#f4f7fb;--accent:#65d6a5;--blue:#78b7ff;--orange:#ffbd75;--red:#ff8888}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d30 0%,var(--bg) 50%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));}
+main{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 12px}.brand{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:800}.year{color:var(--muted);font-size:13px}
+h1{font-size:30px;line-height:1.08;margin:8px 0 6px;letter-spacing:-.04em}.sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0 14px}.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 14px;border-radius:999px;font-weight:700;white-space:nowrap}.tab.active{background:var(--accent);border-color:var(--accent);color:#092017}
+.card{background:rgba(18,29,46,.94);border:1px solid var(--line);border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 10px 30px #0002}.hero{background:linear-gradient(135deg,#173a3a,#162b42);border-color:#315b58}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.big{font-size:38px;font-weight:850;letter-spacing:-.05em}.section{font-size:18px;font-weight:800;margin:4px 0 14px}
+.progress{height:9px;border-radius:20px;background:#26364c;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--accent);border-radius:20px;width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--panel2);padding:13px;border-radius:15px}.metric strong{display:block;font-size:25px;margin-top:4px}
+.exercise{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.exercise:first-of-type{border-top:0}.exercise input[type=number]{width:84px;background:#0d1726;border:1px solid #3b506a;color:white;padding:11px;border-radius:11px;font-size:17px;text-align:center}
+.checkline{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--accent);font-weight:700}.checkline input{width:20px;height:20px;accent-color:var(--accent)}
+button{cursor:pointer;font:inherit}.primary{width:100%;border:0;background:var(--accent);color:#092017;padding:14px;border-radius:13px;font-weight:850;margin-top:12px}.secondary{border:1px solid var(--line);background:#17263a;color:var(--text);padding:10px 13px;border-radius:11px;font-weight:700}.pill{font-size:11px;font-weight:800;padding:6px 9px;border-radius:99px;background:#243c4c;color:var(--accent)}
+.note{font-size:13px;line-height:1.5;color:var(--muted)}.hidden{display:none!important}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{aspect-ratio:1;border-radius:8px;background:#1b2a3e;display:grid;place-items:center;font-size:11px;color:var(--muted)}.day.done{background:#24654d;color:#fff}.day.today{outline:2px solid var(--orange)}.day.future{opacity:.35}
+.barline{display:grid;grid-template-columns:42px 1fr 36px;gap:8px;align-items:center;margin:12px 0;font-size:13px}.bar{height:9px;background:#27374d;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 0}
+input:focus,button:focus{outline:2px solid var(--blue);outline-offset:2px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand">CONSTANCIA · FUERZA · PROGRESO</div><div class="year">EDICIÓN 2027</div></header>
+<h1>Desafío 365</h1><p class="sub">Un año. Cuatro movimientos. Un hábito que construís día a día.</p>
+<nav class="tabs">
+<button class="tab active" data-tab="hoy">Hoy</button><button class="tab" data-tab="progreso">Progreso</button><button class="tab" data-tab="plan">Plan</button>
+</nav>
+<section id="hoy">
+<div class="card hero">
+<div class="row"><span class="pill" id="dayStatus">PRETEMPORADA</span><span class="tiny" id="dateLabel"></span></div>
+<div class="row" style="align-items:end;margin-top:12px"><div><div class="tiny">DÍA DEL DESAFÍO</div><div class="big" id="dayNumber">—</div></div><div style="text-align:right"><div class="tiny">DÍAS COMPLETADOS</div><div class="big" id="completedCount">0</div></div></div>
+<div class="progress"><span id="yearProgress"></span></div><div class="tiny" id="yearCaption">El desafío comienza el 1 de enero de 2027.</div>
+</div>
+<div class="card">
+<div class="row"><div class="section">Tu entrenamiento de hoy</div><span class="pill" id="dayType">—</span></div>
+<p class="note" id="dayDescription"></p>
+<div id="exerciseList"></div>
+<label class="checkline"><input type="checkbox" id="doneCheck"> Marcar el día como realizado</label>
+<button class="primary" id="saveBtn">Guardar entrenamiento</button>
+<p class="tiny" id="saveMessage" aria-live="polite"></p>
+</div>
+<div class="grid">
+<div class="metric"><span class="tiny">RACHA ACTUAL</span><strong id="streak">0 días</strong></div>
+<div class="metric"><span class="tiny">CUMPLIMIENTO</span><strong id="rate">0%</strong></div>
+<div class="metric"><span class="tiny">MES ACTUAL</span><strong id="monthName">—</strong></div>
+<div class="metric"><span class="tiny">PRÓXIMO OBJETIVO</span><strong id="nextGoal">—</strong></div>
+</div>
+</section>
+<section id="progreso" class="hidden">
+<div class="card"><div class="section">Tu año en números</div><div class="grid">
+<div class="metric"><span class="tiny">DÍAS REGISTRADOS</span><strong id="pCompleted">0</strong></div><div class="metric"><span class="tiny">PORCENTAJE</span><strong id="pRate">0%</strong></div><div class="metric"><span class="tiny">FLEXIONES</span><strong id="pPush">0</strong></div><div class="metric"><span class="tiny">DOMINADAS</span><strong id="pPull">0</strong></div></div></div>
+<div class="card"><div class="section">Calendario de cumplimiento</div><div class="row"><button class="secondary" id="prevMonth">‹</button><strong id="calendarTitle">Enero 2027</strong><button class="secondary" id="nextMonth">›</button></div><div class="calendar" id="calendar" style="margin-top:14px"></div><p class="note">Verde = día marcado como realizado. Los días futuros aparecen atenuados.</p></div>
+<div class="card"><div class="section">Volumen acumulado</div><div id="totals"></div></div>
+</section>
+<section id="plan" class="hidden">
+<div class="card"><div class="section">Progresión mensual</div><p class="note">Objetivos de repeticiones en un día normal. Estocadas: total de ambas piernas. La progresión es una meta orientativa: aumentá solo si mantenés buena técnica y recuperás bien.</p><div id="monthlyPlan"></div></div>
+<div class="card"><div class="section">Estructura semanal</div><div id="weeklyPlan"></div></div>
+<div class="card"><div class="section">Reglas para entrenar con cabeza</div><ul class="note" style="padding-left:20px;line-height:1.7"><li>No busques el fallo muscular todos los días; dejá 2–3 repeticiones “en reserva”.</li><li>Dominadas: trabajo específico lunes, miércoles y viernes, sin forzar; en los otros días, movilidad suave.</li><li>Miércoles y sábados son días livianos; domingo, recuperación y movilidad.</li><li>Cada cuarta semana, reducí el volumen aproximadamente un 30–40%.</li><li>Si hay dolor articular, fatiga marcada o tu running exige mucho, reducí o descansá.</li><li>Un día no realizado no se “paga” duplicando repeticiones al día siguiente.</li></ul></div>
+<div class="card"><div class="section">Tus datos</div><p class="note">Los registros se guardan en este dispositivo. Podés exportar una copia para conservarla.</p><button class="secondary" id="exportBtn">Exportar mis registros (.json)</button> <button class="secondary" id="resetBtn">Borrar todos los registros</button></div>
+</section>
+<footer>DESAFÍO 365 · 2027 · La constancia también incluye recuperarse.</footer>
+</main>
+<script>
+const start=new Date(2027,0,1), end=new Date(2027,11,31);
+const monthly=[20,22,24,26,29,32,35,38,42,46,50,55];
+const pullMonthly=[2,3,4,5,6,7,8,9,10,11,12,13];
+const names=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const dow=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+let store=JSON.parse(localStorage.getItem("desafio365_2027")||"{}"), calMonth=0;
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const today=new Date(); today.setHours(0,0,0,0);
+const fmt=d=>d.toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"});
+const isIn=d=>d>=start&&d<=end;
+function planFor(d){
+ const month=d.getMonth(), weekday=d.getDay(), dayIndex=Math.floor((d-start)/86400000);
+ const week=Math.floor(dayIndex/7)+1, deload=week%4===0;
+ let type="Normal", factor=1, desc="Trabajo habitual. Dividí las repeticiones en series cómodas y descansá lo necesario.";
+ if(weekday===0){type="Recuperación";factor=0;desc="Día de recuperación: movilidad suave y descanso de fuerza."}
+ else if(weekday===3||weekday===6){type="Liviano";factor=.5;desc="Día liviano: aproximadamente la mitad del volumen, sin acercarte al fallo."}
+ if(deload && weekday!==0){type="Descarga";factor*=.65;desc="Semana de descarga: reducí el volumen para facilitar la recuperación."}
+ const base=monthly[month]||20;
+ const pullDay=[1,3,5].includes(weekday);
+ return {type,factor,desc,push:Math.round(base*factor),squat:Math.round(base*factor),lunge:Math.round(base*factor),pull:pullDay?Math.max(1,Math.round((pullMonthly[month]||2)*factor)):0,deload,pullDay};
+}
+function records(){return Object.values(store)}
+function stats(){
+ const entries=records(), done=entries.filter(x=>x.done);
+ return {done:done.length,push:done.reduce((a,x)=>a+(+x.push||0),0),pull:done.reduce((a,x)=>a+(+x.pull||0),0),squat:done.reduce((a,x)=>a+(+x.squat||0),0),lunge:done.reduce((a,x)=>a+(+x.lunge||0),0)};
+}
+function render(){
+ const d=today, k=key(d), active=isIn(d), p=planFor(d), saved=store[k]||{};
+ document.getElementById("dateLabel").textContent=fmt(d);
+ const dayNo=active?Math.floor((d-start)/86400000)+1:d<start?0:365;
+ document.getElementById("dayNumber").textContent=active?dayNo:(d<start?"0 / 365":"365 / 365");
+ document.getElementById("dayStatus").textContent=active?"DESAFÍO EN MARCHA":d<start?"COMIENZA EL 1 DE ENERO":"AÑO COMPLETADO";
+ document.getElementById("completedCount").textContent=stats().done;
+ document.getElementById("yearProgress").style.width=(Math.max(0,Math.min(365,dayNo))/365*100)+"%";
+ document.getElementById("yearCaption").textContent=active?`${365-dayNo} días restantes · cada registro cuenta.`:d<start?"Prepará tu primer día.":"¡Desafío terminado!";
+ document.getElementById("dayType").textContent=active?p.type:"Fuera del desafío";
+ document.getElementById("dayDescription").textContent=active?p.desc:"El registro diario estará disponible entre el 1 de enero y el 31 de diciembre de 2027.";
+ const items=[["push","Flexiones",p.push],["squat","Sentadillas",p.squat],["lunge","Estocadas",p.lunge],["pull","Dominadas",p.pull]];
+ document.getElementById("exerciseList").innerHTML=items.map(([id,label,target])=>`<div class="exercise"><div><strong>${label}</strong><div class="tiny">${id==="lunge"?"Total, alternando piernas":id==="pull"?(p.pullDay?"Día de dominadas · series pequeñas":"Descanso de dominadas"):"Objetivo de hoy: "+target}</div></div><input aria-label="${label} realizadas" type="number" min="0" max="999" id="in-${id}" value="${saved[id]??target}" ${!active?"disabled":""}></div>`).join("");
+ document.getElementById("doneCheck").checked=!!saved.done;
+ document.getElementById("saveBtn").disabled=!active;
+ document.getElementById("saveBtn").style.opacity=active?1:.5;
+ const s=stats(), elapsed=active?dayNo:(d<start?0:365), rate=elapsed?Math.round(s.done/elapsed*100):0;
+ document.getElementById("streak").textContent=streak()+" días";
+ document.getElementById("rate").textContent=rate+"%";
+ document.getElementById("monthName").textContent=active?names[d.getMonth()]:"—";
+ document.getElementById("nextGoal").textContent=active?monthly[Math.min(11,d.getMonth())]+" reps":"—";
+ document.getElementById("pCompleted").textContent=s.done;
+ document.getElementById("pRate").textContent=rate+"%";
+ document.getElementById("pPush").textContent=s.push;
+ document.getElementById("pPull").textContent=s.pull;
+ renderPlan();renderCalendar();renderTotals();
+}
+function streak(){let n=0,d=new Date(today);while(isIn(d)&&store[key(d)]?.done){n++;d.setDate(d.getDate()-1)}return n}
+document.getElementById("saveBtn").onclick=()=>{
+ const d=today,k=key(d);if(!isIn(d))return;
+ const get=id=>Math.max(0,Number(document.getElementById("in-"+id).value)||0);
+ store[k]={push:get("push"),squat:get("squat"),lunge:get("lunge"),pull:get("pull"),done:document.getElementById("doneCheck").checked,updated:new Date().toISOString()};
+ localStorage.setItem("desafio365_2027",JSON.stringify(store));
+ document.getElementById("saveMessage").textContent="Entrenamiento guardado en este dispositivo.";
+ render();
+};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+ ["hoy","progreso","plan"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));
+});
+function renderPlan(){
+ document.getElementById("monthlyPlan").innerHTML=names.map((n,i)=>`<div class="barline"><span>${n.slice(0,3)}</span><div class="bar"><span style="width:${monthly[i]/55*100}%"></span></div><strong>${monthly[i]}</strong></div>`).join("");
+ const days=[["Lunes","Normal","100%"],["Martes","Normal","100%"],["Miércoles","Liviano","50%"],["Jueves","Normal","100%"],["Viernes","Normal + dominadas","100%"],["Sábado","Liviano","50%"],["Domingo","Recuperación","Movilidad"]];
+ document.getElementById("weeklyPlan").innerHTML=days.map(x=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${x[0]}</strong><span class="muted">${x[1]}</span><span class="pill">${x[2]}</span></div>`).join("");
+}
+function renderCalendar(){
+ const first=new Date(2027,calMonth,1), count=new Date(2027,calMonth+1,0).getDate();
+ document.getElementById("calendarTitle").textContent=names[calMonth]+" 2027";
+ const cells=["L","M","X","J","V","S","D"].map(x=>`<div class="day" style="background:transparent">${x}</div>`);
+ const offset=(first.getDay()+6)%7;
+ for(let i=0;i<offset;i++)cells.push('<div class="day" style="visibility:hidden"></div>');
+ for(let n=1;n<=count;n++){const d=new Date(2027,calMonth,n),r=store[key(d)],future=d>today;cells.push(`<div class="day ${r?.done?"done":""} ${key(d)===key(today)?"today":""} ${future?"future":""}" title="${n}: ${r?.done?"completado":"sin marcar"}">${n}</div>`)}
+ document.getElementById("calendar").innerHTML=cells.join("");
+}
+document.getElementById("prevMonth").onclick=()=>{calMonth=Math.max(0,calMonth-1);renderCalendar()};
+document.getElementById("nextMonth").onclick=()=>{calMonth=Math.min(11,calMonth+1);renderCalendar()};
+function renderTotals(){const s=stats(),vals=[["Flexiones",s.push],["Sentadillas",s.squat],["Estocadas",s.lunge],["Dominadas",s.pull]],max=Math.max(1,...vals.map(x=>x[1]));document.getElementById("totals").innerHTML=vals.map(([n,v])=>`<div class="barline"><span>${n.slice(0,3)}</span><div class="bar"><span style="width:${v/max*100}%"></span></div><strong>${v}</strong></div>`).join("")}
+document.getElementById("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(store,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="desafio365-registros.json";a.click();URL.revokeObjectURL(url)};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("¿Borrar todos tus registros? Esta acción no se puede deshacer.")){store={};localStorage.removeItem("desafio365_2027");render()}};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body></html>

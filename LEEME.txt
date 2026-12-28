@@ -1,0 +1,23 @@
+# Desafío 365 – 2027
+
+Aplicación web progresiva (PWA) en español para registrar el desafío diario.
+
+## Contenido
+- `index.html`: aplicación completa.
+- `manifest.webmanifest`: configuración instalable.
+- `sw.js`: caché para funcionamiento sin conexión después de la primera visita.
+- `icon-192.png` y `icon-512.png`: iconos.
+
+## Publicarla e instalarla en iPhone
+Para que iOS permita instalarla como app, estos archivos deben estar publicados en una dirección HTTPS.
+
+Una forma sencilla:
+1. Subí el contenido de esta carpeta a un repositorio de GitHub.
+2. Activá GitHub Pages (Settings → Pages → Deploy from a branch).
+3. Abrí la dirección HTTPS publicada en Safari en el iPhone.
+4. Tocá Compartir → Añadir a pantalla de inicio → Añadir.
+
+Los registros se guardan en el almacenamiento local del navegador/dispositivo. Exportá periódicamente el JSON desde la pestaña Plan para tener una copia de seguridad. Si borrás los datos del sitio o cambiás de dispositivo, los registros locales no se transfieren automáticamente.
+
+## Nota sobre el plan
+La progresión es orientativa y prioriza técnica, recuperación y ajuste según fatiga. Las dominadas se programan tres veces por semana. La app permite registrar las repeticiones reales y marcar el día como realizado.
